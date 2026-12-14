@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10172a"><title>Roblox AI Studio 3.0</title>
+<style>
+:root{--bg:#0b1020;--panel:#15213a;--panel2:#0e1830;--line:#314463;--txt:#f4f7ff;--muted:#a9b8d2;--purple:#8878ff;--cyan:#55d9d1;--green:#8ce4b0}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#29345e,#0b1020 52%);color:var(--txt);font:15px/1.5 system-ui,Segoe UI,Roboto,sans-serif}header{padding:14px max(16px,calc((100% - 1240px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px;background:#0b1020eF;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}.brand{display:flex;gap:10px;align-items:center}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--purple),var(--cyan));display:grid;place-items:center;font-size:23px}h1{font-size:18px;margin:0}.sub,.hint,.muted{color:var(--muted)}.sub{font-size:11px}.pill{font-size:11px;border:1px solid #37664d;color:#b9f5d0;padding:4px 9px;border-radius:99px}main{max-width:1240px;margin:auto;padding:22px 16px 60px}.hero h2{font-size:clamp(26px,5vw,40px);line-height:1.08;margin:0 0 8px}.hero p{margin:0 0 18px;color:var(--muted)}.layout{display:grid;grid-template-columns:390px minmax(0,1fr);gap:15px;align-items:start}.card{background:linear-gradient(180deg,#172540,#111b30);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 14px 40px #0002}.card h3{font-size:16px;margin:0 0 12px}.field{margin:10px 0}.field label{display:block;font-size:11px;color:#c4d0e6;margin-bottom:5px}input,textarea,select{width:100%;background:#0b1427;border:1px solid #354967;border-radius:9px;color:white;padding:10px 11px;font:inherit}input,select{height:42px}textarea{min-height:90px;resize:vertical}button{border:0;border-radius:10px;padding:11px 13px;background:linear-gradient(100deg,var(--purple),#639bff);color:white;font-weight:700;font-size:13px;cursor:pointer}button.secondary{background:#263653;border:1px solid #3b5074}button:disabled{opacity:.5;cursor:wait}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.status{font-size:12px;min-height:18px;margin-top:8px;color:var(--green);overflow-wrap:anywhere}.hint{font-size:11px;margin-top:7px}.warning{background:#332b17;border:1px solid #66572d;color:#f1dfa8;padding:10px;border-radius:10px;font-size:11px;margin-top:10px}.two{display:grid;grid-template-columns:1fr 1fr;gap:9px}.scenes{display:grid;gap:8px;max-height:370px;overflow:auto}.scene{padding:10px;border:1px solid #304360;background:#0b1529;border-radius:10px}.scene b{font-size:13px}.scene p{font-size:12px;color:#c6d1e6;margin:5px 0}.scene small{font-size:10px;color:#9aacc9}.right{min-width:0}.viewport{width:100%;aspect-ratio:16/9;position:relative;background:#080d18;border:1px solid #3b4b69;border-radius:12px;overflow:hidden}.viewport canvas{width:100%;height:100%;display:block}.screenlabel{position:absolute;bottom:10px;left:10px;right:10px;text-align:center;font-weight:800;text-shadow:0 2px 5px #000;background:#06101dbb;border-radius:8px;padding:7px;font-size:clamp(11px,2vw,18px);pointer-events:none}.sceneinfo{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:11px;padding:8px 2px}.avatarrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.avatarbox{background:#0c162b;border:1px solid #314463;border-radius:10px;padding:10px;min-width:0}.avatarbox img{width:72px;height:72px;object-fit:contain;background:#17233c;border-radius:10px;display:block;margin-bottom:6px}.avatarbox input{margin-top:5px}.swatches{display:flex;gap:7px;flex-wrap:wrap}.swatches input{width:40px;padding:3px}.footer{font-size:11px;color:var(--muted);margin-top:12px}@media(max-width:900px){.layout{grid-template-columns:1fr}header{position:static}}@media(max-width:480px){.two,.avatarrow{grid-template-columns:1fr}}
+</style></head><body>
+<header><div class="brand"><div class="logo">🎬</div><div><h1>ROBLOX AI STUDIO 3.0</h1><div class="sub">3D block-avatar story maker · browser prototype</div></div></div><span class="pill">₱0 starter build</span></header>
+<main><section class="hero"><h2>Make a Roblox-style story video.</h2><p>Create a story, choose your avatars, preview a real-time 3D block world, then record a video draft.</p></section>
+<div class="layout"><section>
+<div class="card"><h3>① Story generator</h3><div class="field"><label>YOUR STORY IDEA</label><textarea id="idea">A poor Roblox boy finds a mysterious key in his town. A rich player tries to steal it, but the key opens a hidden shelter that saves everyone during a storm.</textarea></div><div class="two"><div class="field"><label>VIDEO LENGTH</label><select id="length"><option value="60">1 minute</option><option value="120" selected>2 minutes</option><option value="180">3 minutes</option></select></div><div class="field"><label>STORY STYLE</label><select id="style"><option>Adventure</option><option>Funny</option><option>Emotional</option><option>Mystery</option><option>Mild horror</option></select></div></div><button id="make">Generate full storyboard</button><button class="secondary" id="random">Random idea</button><div id="storyStatus" class="status" aria-live="polite"></div></div>
+<div class="card"><h3>② Choose your Roblox-style characters</h3><div class="avatarrow"><div class="avatarbox"><b>My Roblox avatar</b><img id="robloxThumb" alt="Roblox avatar thumbnail" src=""><div class="field"><label>ROBLOX USERNAME</label><input id="username" placeholder="Enter Roblox username"></div><button class="secondary" id="lookup">Find avatar</button><div id="lookupStatus" class="hint">Looks up your public avatar thumbnail. No password needed.</div></div><div class="avatarbox"><b>Auto-created character</b><img id="autoThumb" alt="Generated block avatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Crect width='100' height='100' fill='%2317233c'/%3E%3Crect x='32' y='12' width='36' height='34' fill='%23e9b98f'/%3E%3Crect x='27' y='8' width='46' height='12' fill='%23282239'/%3E%3Crect x='25' y='46' width='50' height='34' fill='%23397bd1'/%3E%3Crect x='30' y='80' width='16' height='14' fill='%23252d43'/%3E%3Crect x='54' y='80' width='16' height='14' fill='%23252d43'/%3E%3C/svg%3E"><button class="secondary" id="randomAvatar">Randomize avatar</button><div class="hint">Original block-style character, generated locally.</div></div></div><div class="two"><div class="field"><label>HERO SHIRT COLOR</label><input type="color" id="heroColor" value="#397bd1"></div><div class="field"><label>FRIEND SHIRT COLOR</label><input type="color" id="friendColor" value="#b34d79"></div></div><div class="hint">Your Roblox thumbnail is shown as a reference. The 3D scene uses a matching-style block avatar with your chosen shirt color; it does not import Roblox's exact 3D rig or clothing mesh.</div></div>
+<div class="card"><h3>③ Optional Gemini AI</h3><div class="field"><label>GEMINI API KEY</label><input id="apiKey" type="password" placeholder="Paste your own key (never share it)"></div><div class="actions"><button class="secondary" id="saveKey">Use key this session</button><button class="secondary" id="clearKey">Clear key</button></div><div class="hint">The key is kept in this browser session and sent directly to Google. For a public multi-user website, a secure backend is required; do not publish a key in website code.</div><div class="warning">Free access and quotas depend on your Google project. Do not enable billing if you want to keep the budget at ₱0.</div><div id="aiStatus" class="status"></div></div>
+</section><section class="right">
+<div class="card"><h3>④ 3D animated preview</h3><div class="viewport" id="viewport"><canvas id="sceneCanvas"></canvas><div class="screenlabel" id="caption">YOUR STORY STARTS HERE</div></div><div class="sceneinfo"><span id="sceneName">3D town · waiting for story</span><span>Three.js · 16:9</span></div><div class="actions"><button class="secondary" id="prev">◀ Previous</button><button class="secondary" id="next">Next ▶</button><button id="play">▶ Play scenes</button></div><div class="actions"><button class="secondary" id="makeVoices">🎙 Generate AI voice tracks</button><button class="secondary" id="voice">🔊 Preview dialogue</button><button class="secondary" id="stopVoice">Stop voice</button></div><div class="actions"><button id="export">Render video with audio (WebM)</button><button class="secondary" id="toMp4">Convert last video to MP4</button></div><div id="exportStatus" class="status"></div><div class="hint">AI voice tracks use your Gemini key if your account has access to a speech model. Export combines the 3D scene, burned-in captions, and generated voice audio. MP4 conversion runs in your browser and may be slow or run out of memory on phones.</div></div>
+<div class="card"><h3>⑤ Storyboard</h3><div id="summary" class="hint">Generate a story to create scenes.</div><div id="scenes" class="scenes"><div class="scene"><b>Waiting for story…</b><p>Your scene list will appear here.</p></div></div></div>
+<div class="card"><h3>Build status and honest limits</h3><div class="hint">✓ Gemini storyboard generation with clearer API errors and built-in fallback.<br>✓ Procedural 3D block-town scene and simple animated characters.<br>✓ Public Roblox avatar thumbnail lookup; this is not an exact 3D avatar import.<br>✓ Optional Gemini-generated voice tracks, included in WebM export when generation succeeds.<br>✓ Captions are drawn into the rendered video.<br>✓ Optional browser-side MP4 conversion (large downloads can be memory-intensive).<br><br>Still not a full Roblox Studio renderer: no imported official Roblox rig/clothing mesh, advanced motion capture, automatic lip-sync, generated cinematic video footage, or secure multi-user backend. This is a personal browser-based story-to-video builder.</div></div>
+</section></div><div class="footer">Roblox is a trademark of Roblox Corporation. This is an independent Roblox-inspired creation tool and is not affiliated with Roblox.</div></main>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const $=id=>document.getElementById(id);const clean=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const set=(id,t)=>$(id).textContent=t;
+let scenes=[],sceneIndex=0,sessionKey=sessionStorage.getItem('robloxStudioGeminiKey')||'',playing=false,playTimer=null,heroShirt=$('heroColor').value,friendShirt=$('friendColor').value,voiceBuffers=[],lastWebM=null;
+$('apiKey').value=sessionKey;
+const samples=['A shy new player saves the school talent show when the lights go out.','Two Roblox friends discover a secret door under the town library.','A rich player learns an important lesson after judging a new kid.'];
+function fallbackStory(idea,len,style){let n=len==='60'?4:len==='180'?8:6;let beats=[['The town','The hero explores a colorful block town.'],['The discovery','A strange clue appears and changes the day.'],['The problem','A rival makes the situation worse.'],['A new friend','A friend notices a detail everyone missed.'],['The plan','The team makes a brave plan.'],['The big moment','The characters face the challenge together.'],['The twist','The key clue reveals the truth.'],['The ending','The town celebrates and the hero learns to be kind.']];return Array.from({length:n},(_,i)=>({title:beats[i][0],description:i===0?idea:beats[i][1],dialogue:i===0?'Hero: This town is full of surprises!':i===n-1?'Hero: We did it together!':'Friend: Come on, let us help!',caption:beats[i][0].toUpperCase(),location:['Town square','Market street','School','Park','Secret room','Town hall','Bridge','Town square'][i],duration:Number(len)/n}));}
+function parseJsonText(raw){let t=raw.trim().replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,'');try{return JSON.parse(t)}catch{}let a=t.indexOf('{'),b=t.lastIndexOf('}');if(a>=0&&b>a)return JSON.parse(t.slice(a,b+1));throw new Error('The AI response was not valid JSON. Try again.');}
+async function listGeminiModels(key){
+ const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=100',{headers:{'x-goog-api-key':key}});
+ const d=await r.json().catch(()=>({}));
+ if(!r.ok) throw new Error(`Gemini model list ${r.status}: ${d?.error?.message||'Could not list models'}`);
+ return (d.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes('generateContent')).map(m=>m.name.replace(/^models\//,''));
+}
+async function callGemini(model,idea,len,style,key){
+ const count=len==='60'?4:len==='180'?8:6;
+ const prompt=`Create a family-friendly Roblox-inspired short film storyboard. Return ONLY JSON: {"title":"...","scenes":[{"title":"...","description":"Describe visible action, camera and setting in 1-2 sentences","dialogue":"Short spoken line. Label speakers as Hero: or Friend:","caption":"At most 6 words","location":"place","action":"walk|run|jump|talk|celebrate|look"}]}. Exactly ${count} scenes for a ${len}-second ${style} story. Keep two recurring characters. Make dialogue specific to the story. Story: ${idea}`;
+ const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/${model.startsWith('models/')?model:'models/'+model}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{responseMimeType:'application/json',temperature:.7,maxOutputTokens:3500}})});
+ let d;try{d=await r.json()}catch{throw new Error(`Google returned HTTP ${r.status} with an unreadable response.`)}
+ if(!r.ok)throw new Error(`Gemini ${r.status}: ${d?.error?.message||d?.error?.status||'Request failed'}`);
+ if(d.promptFeedback?.blockReason)throw new Error('Gemini blocked the prompt: '+d.promptFeedback.blockReason);
+ const raw=d.candidates?.[0]?.content?.parts?.map(p=>p.text||'').join('\n')||'';
+ if(!raw)throw new Error('Gemini returned no text. Finish reason: '+(d.candidates?.[0]?.finishReason||'unknown'));
+ const parsed=parseJsonText(raw);if(!Array.isArray(parsed.scenes)||!parsed.scenes.length)throw new Error('Gemini response did not contain a scenes array.');
+ return parsed.scenes.map((s,i)=>({title:s.title||`Scene ${i+1}`,description:s.description||'',dialogue:s.dialogue||'',caption:s.caption||s.title||'',location:s.location||'Town',action:s.action||'talk',duration:Number(len)/parsed.scenes.length}));
+}
+async function generate(){
+ const idea=$('idea').value.trim();if(!idea)return set('storyStatus','Enter a story idea first.');
+ $('make').disabled=true;set('storyStatus','Generating scenes…');
+ try{
+  if(sessionKey){
+   try{
+    const models=await listGeminiModels(sessionKey);
+    const preferred=models.filter(m=>/gemini.*flash/i.test(m)&&!/tts|audio|embedding/i.test(m));
+    const chosen=preferred[0]||models.find(m=>/gemini/i.test(m)&&!/tts|audio|embedding/i.test(m));
+    if(!chosen)throw new Error('Your API key returned no Gemini text-generation models.');
+    scenes=await callGemini(chosen,idea,$('length').value,$('style').value,sessionKey);
+    set('storyStatus',`AI storyboard created with ${chosen}.`);
+   }catch(e){scenes=fallbackStory(idea,$('length').value,$('style').value);set('storyStatus','AI request failed; built-in storyboard used. '+e.message);}
+  }else{scenes=fallbackStory(idea,$('length').value,$('style').value);set('storyStatus','Built-in storyboard created. Add a Gemini key for AI-written scenes.');}
+  renderScenes();setScene(0);voiceBuffers=[];
+ }finally{$('make').disabled=false;}
+}
+$('make').onclick=generate;$('random').onclick=()=>{$('idea').value=samples[Math.floor(Math.random()*samples.length)];generate()};$('saveKey').onclick=()=>{sessionKey=$('apiKey').value.trim();if(sessionKey)sessionStorage.setItem('robloxStudioGeminiKey',sessionKey);else sessionStorage.removeItem('robloxStudioGeminiKey');set('aiStatus',sessionKey?'Key saved for this session.':'No key entered.');};$('clearKey').onclick=()=>{sessionKey='';$('apiKey').value='';sessionStorage.removeItem('robloxStudioGeminiKey');set('aiStatus','Key cleared.');};
+function renderScenes(){$('summary').textContent=`${scenes.length} scenes · ${$('length').value}s · ${$('style').value}`;$('scenes').innerHTML=scenes.map((s,i)=>`<div class="scene"><b>Scene ${i+1}: ${clean(s.title)}</b><p>${clean(s.description)}</p><p><i>${clean(s.dialogue)}</i></p><small>${clean(s.location)} · ${clean(s.caption)}</small></div>`).join('');}
+// Three.js procedural 3D town and blocky avatar rigs
+const canvas=$('sceneCanvas'),renderer=new THREE.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true});renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.outputColorSpace=THREE.SRGBColorSpace;const world=new THREE.Scene();world.background=new THREE.Color('#8ec5e8');world.fog=new THREE.Fog('#8ec5e8',24,85);const camera=new THREE.PerspectiveCamera(42,16/9,.1,150);camera.position.set(9,7,13);camera.lookAt(0,2,0);world.add(new THREE.HemisphereLight(0xffffff,0x65718b,2));const sun=new THREE.DirectionalLight(0xffffff,2.4);sun.position.set(-5,12,8);world.add(sun);
+const mat=(color)=>new THREE.MeshStandardMaterial({color,roughness:.85});const ground=new THREE.Mesh(new THREE.BoxGeometry(80,.5,80),mat('#54a86b'));ground.position.y=-.35;world.add(ground);const road=new THREE.Mesh(new THREE.BoxGeometry(80,.08,5),mat('#555b68'));road.position.set(0,-.06,2);world.add(road);for(let i=-30;i<35;i+=4){const dash=new THREE.Mesh(new THREE.BoxGeometry(2,.025,.12),mat('#f6e7a6'));dash.position.set(i,.0,2);world.add(dash)}
+for(let i=0;i<12;i++){const h=2.8+(i*7%6),x=(i%6)*7-18,z=i<6?-10:-20;const b=new THREE.Mesh(new THREE.BoxGeometry(4,h,4),mat(['#f0a45d','#d97b82','#e8d17c','#91a8dc'][i%4]));b.position.set(x,h/2-.1,z);world.add(b);for(let y=1;y<h-.5;y+=1.4)for(let xx=-1;xx<=1;xx+=2){const win=new THREE.Mesh(new THREE.BoxGeometry(.48,.55,.05),mat('#bce8f3'));win.position.set(x+xx,y,z+2.03);world.add(win)}}
+function block(w,h,d,color,parent,x=0,y=0,z=0){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(color));m.position.set(x,y,z);parent.add(m);return m;}
+function makeAvatar(shirt,skin='#e9b98f',pants='#27344f',hair='#30253a'){const root=new THREE.Group(),head=new THREE.Group();block(.95,.95,.85,skin,head,0,2.55,0);block(1,.23,.92,hair,head,0,3.08,0);block(.18,.12,.06,'#20283a',head,-.22,2.62,.44);block(.18,.12,.06,'#20283a',head,.22,2.62,.44);block(.22,.07,.04,'#9b4e55',head,0,2.35,.45);root.add(head);const torso=block(1.2,1.25,.58,shirt,root,0,1.55,0);const arms=[];for(const x of [-.78,.78])arms.push(block(.34,1.05,.38,skin,root,x,1.58,0));const legs=[];for(const x of [-.32,.32])legs.push(block(.42,.95,.48,pants,root,x,.48,0));root.userData={head,torso,arms,legs};return root;}
+let hero=makeAvatar($('heroColor').value),friend=makeAvatar($('friendColor').value,'#d99b72','#303b59','#241e32');hero.position.set(-2,0,0);friend.position.set(2,0,-1);world.add(hero,friend);const prop=block(.5,.5,.5,'#f4d15c',world,0,.3,-2);let last=0;
+function resize(){const r=$('viewport').getBoundingClientRect();renderer.setSize(Math.max(320,r.width),Math.max(180,r.width*9/16),false);camera.aspect=16/9;camera.updateProjectionMatrix();}new ResizeObserver(resize).observe($('viewport'));resize();
+function render3d(ms){const t=ms/1000;for(const [i,a] of [hero,friend].entries()){const phase=t*3+i*1.6,act=a.userData.action||'talk';const moving=['walk','run','jump','celebrate'].includes(act);a.position.y=act==='jump'?Math.abs(Math.sin(phase*1.5))*.8:Math.abs(Math.sin(phase))*(moving?.13:.035);if(moving)a.position.x+=(Math.sin(phase)*.0015)*(act==='run'?2:1);a.rotation.y+=Math.sin(t*.6+i)*.0008;a.userData.arms.forEach((arm,j)=>arm.rotation.x=act==='celebrate'?-1.8:Math.sin(phase+(j?Math.PI:0))*(moving?.65:.16));a.userData.legs.forEach((leg,j)=>leg.rotation.x=moving?Math.sin(phase+(j?Math.PI:0))*.65:0);a.userData.head.rotation.y=Math.sin(t*.8+i)*.12;}prop.rotation.y=t;prop.position.y=.55+Math.sin(t*2)*.12;renderer.render(world,camera);requestAnimationFrame(render3d);}requestAnimationFrame(render3d);
+function setScene(i){if(!scenes.length)return;sceneIndex=(i+scenes.length)%scenes.length;const s=scenes[sceneIndex];$('caption').textContent=s.caption||s.title;$('sceneName').textContent=`Scene ${sceneIndex+1}/${scenes.length} · ${s.location||'Town'} — ${s.title}`;const colors=[0x8ec5e8,0xf3b878,0x9b91cb,0x7bb8a0,0xd58d9c,0x7f9ed2];world.background.setHex(colors[sceneIndex%colors.length]);world.fog.color.copy(world.background);camera.position.set(9+Math.sin(sceneIndex)*1.7,7,13-Math.cos(sceneIndex)*1.2);camera.lookAt(0,1.8,0);prop.position.x=(sceneIndex%3-1)*1.2;const act=(s.action||'talk').toLowerCase();hero.userData.action=act;friend.userData.action=act;hero.position.x=act==='run'?-0.9:act==='jump'?-2:-2;friend.position.x=act==='run'?1.0:2;hero.rotation.y=act==='look'?0.6:0;friend.rotation.y=act==='look'?-0.6:0;}
+$('prev').onclick=()=>setScene(sceneIndex-1);$('next').onclick=()=>setScene(sceneIndex+1);$('play').onclick=()=>{if(!scenes.length){generate();return}if(playing){playing=false;clearInterval(playTimer);$('play').textContent='▶ Play scenes'}else{playing=true;$('play').textContent='Ⅱ Pause';playTimer=setInterval(()=>{if(sceneIndex>=scenes.length-1){playing=false;clearInterval(playTimer);$('play').textContent='▶ Play scenes';return}setScene(sceneIndex+1)},Math.max(2500,Number($('length').value)*1000/scenes.length));}};
+$('heroColor').oninput=e=>{heroShirt=e.target.value;hero.userData.torso.material.color.set(heroShirt)};$('friendColor').oninput=e=>{friendShirt=e.target.value;friend.userData.torso.material.color.set(friendShirt)};$('randomAvatar').onclick=()=>{const colors=['#397bd1','#b34d79','#4c9d76','#d38d36','#8058b5','#cf5c55'];const color=colors[Math.floor(Math.random()*colors.length)];$('friendColor').value=color;friend.userData.torso.material.color.set(color);$('autoThumb').style.filter=`hue-rotate(${Math.floor(Math.random()*300)}deg)`};
+$('lookup').onclick=async()=>{const username=$('username').value.trim();if(!username)return set('lookupStatus','Enter a Roblox username.');$('lookup').disabled=true;set('lookupStatus','Looking up public Roblox profile…');try{const r=await fetch('https://users.roblox.com/v1/usernames/users',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({usernames:[username],excludeBannedUsers:true})});if(!r.ok)throw new Error('Roblox user lookup returned HTTP '+r.status);const d=await r.json(),user=d.data?.[0];if(!user)throw new Error('Username not found. Check the spelling.');const t=await fetch(`https://thumbnails.roblox.com/v1/users/avatar?userIds=${user.id}&size=420x420&format=Png&isCircular=false`);if(!t.ok)throw new Error('Avatar thumbnail request failed.');const td=await t.json(),url=td.data?.[0]?.imageUrl;if(!url)throw new Error('Roblox did not return an avatar image.');$('robloxThumb').src=url;set('lookupStatus',`Found ${user.name} (@${user.displayName||user.name}). Thumbnail only; 3D rig is not imported.`)}catch(e){set('lookupStatus',e.message+' If Roblox blocks browser access, try again later.')}finally{$('lookup').disabled=false}};
+function base64ToBytes(b64){const bin=atob(b64);const out=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)out[i]=bin.charCodeAt(i);return out;}
+function pcmToWav(pcmBytes,rate=24000){
+ const samples=new Int16Array(pcmBytes.buffer,pcmBytes.byteOffset,Math.floor(pcmBytes.byteLength/2));
+ const buffer=new ArrayBuffer(44+samples.length*2),view=new DataView(buffer);
+ const write=(o,s)=>{for(let i=0;i<s.length;i++)view.setUint8(o+i,s.charCodeAt(i));};
+ write(0,'RIFF');view.setUint32(4,36+samples.length*2,true);write(8,'WAVE');write(12,'fmt ');view.setUint32(16,16,true);view.setUint16(20,1,true);view.setUint16(22,1,true);view.setUint32(24,rate,true);view.setUint32(28,rate*2,true);view.setUint16(32,2,true);view.setUint16(34,16,true);write(36,'data');view.setUint32(40,samples.length*2,true);new Int16Array(buffer,44).set(samples);return new Blob([buffer],{type:'audio/wav'});
+}
+async function getTtsModel(key){
+ const models=await listGeminiModels(key);
+ return models.find(m=>/gemini.*flash.*tts/i.test(m))||models.find(m=>/tts/i.test(m));
+}
+async function makeOneVoice(text,voice,key,model){
+ const endpoint=`https://generativelanguage.googleapis.com/v1beta/${model.startsWith('models/')?model:'models/'+model}:generateContent`;
+ const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify({contents:[{parts:[{text:`Read this dialogue naturally and clearly: ${text}`}]}],generationConfig:{responseModalities:['AUDIO'],temperature:1,speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:voice}}}}})});
+ const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(`TTS ${r.status}: ${d?.error?.message||'Speech request failed'}`);
+ const part=d.candidates?.[0]?.content?.parts?.find(p=>p.inlineData||p.inline_data);
+ const inline=part?.inlineData||part?.inline_data;if(!inline?.data)throw new Error('TTS model returned no audio data.');
+ const mime=inline.mimeType||inline.mime_type||'audio/pcm;rate=24000';
+ let blob;
+ if(mime.includes('audio/pcm')){const rate=Number((mime.match(/rate=(\d+)/)||[])[1]||24000);blob=pcmToWav(base64ToBytes(inline.data),rate);}
+ else{blob=new Blob([base64ToBytes(inline.data)],{type:mime});}
+ const ctx=new (window.AudioContext||window.webkitAudioContext)();
+ const ab=await ctx.decodeAudioData(await blob.arrayBuffer());await ctx.close();return ab;
+}
+$('makeVoices').onclick=async()=>{
+ if(!scenes.length)return set('exportStatus','Generate a storyboard first.');
+ if(!sessionKey)return set('exportStatus','Add and save your Gemini API key first.');
+ $('makeVoices').disabled=true;voiceBuffers=[];
+ try{
+  set('exportStatus','Checking available speech models…');const model=await getTtsModel(sessionKey);if(!model)throw new Error('No speech-generation model is available to this API key/project.');
+  for(let i=0;i<scenes.length;i++){
+   set('exportStatus',`Generating voice ${i+1}/${scenes.length}…`);
+   const text=(scenes[i].dialogue||scenes[i].description||'').replace(/^(Hero|Friend|Narrator):\s*/i,'');
+   const voice=/^Friend:/i.test(scenes[i].dialogue)?'Kore':'Puck';
+   voiceBuffers.push(await makeOneVoice(text,voice,sessionKey,model));
+  }
+  set('exportStatus',`Generated ${voiceBuffers.length} AI voice tracks using ${model}.`);
+ }catch(e){voiceBuffers=[];set('exportStatus','Voice generation failed: '+e.message);}
+ finally{$('makeVoices').disabled=false;}
+};
+$('voice').onclick=async()=>{
+ if(voiceBuffers.length){const ctx=new (window.AudioContext||window.webkitAudioContext)();let at=ctx.currentTime+.15;for(const b of voiceBuffers){const s=ctx.createBufferSource();s.buffer=b;s.connect(ctx.destination);s.start(at);at+=b.duration+.2;}set('exportStatus','Previewing generated AI voices.');return;}
+ if(!scenes.length)return set('exportStatus','Generate a story first.');
+ if(!('speechSynthesis'in window))return set('exportStatus','Speech is unavailable in this browser.');
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(scenes.map(s=>s.dialogue).join('. '));u.rate=.95;speechSynthesis.speak(u);set('exportStatus','Previewing built-in browser voice. Generate AI voice tracks to embed narration in the video.');
+};
+$('stopVoice').onclick=()=>{speechSynthesis?.cancel?.();};
+async function record(){
+ if(!scenes.length){await generate();if(!scenes.length)return;}
+ if(!canvas.captureStream||!window.MediaRecorder){set('exportStatus','This browser does not support video recording. Try current Chrome.');return;}
+ $('export').disabled=true;set('exportStatus','Preparing 720p video render…');
+ const out=document.createElement('canvas');out.width=1280;out.height=720;const ctx=out.getContext('2d');
+ const stream=out.captureStream(30);let audioCtx=null,audioDest=null;
+ if(voiceBuffers.length){audioCtx=new (window.AudioContext||window.webkitAudioContext)();audioDest=audioCtx.createMediaStreamDestination();stream.addTrack(audioDest.stream.getAudioTracks()[0]);}
+ let mime='video/webm;codecs=vp9,opus';if(!MediaRecorder.isTypeSupported(mime))mime='video/webm';
+ let rec;try{rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:5000000})}catch(e){rec=new MediaRecorder(stream);}
+ const chunks=[];rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+ rec.onerror=()=>{set('exportStatus','Recording failed. Try a desktop Chrome browser.');$('export').disabled=false;};
+ rec.onstop=async()=>{
+  lastWebM=new Blob(chunks,{type:rec.mimeType||'video/webm'});
+  const url=URL.createObjectURL(lastWebM),a=document.createElement('a');a.href=url;a.download='roblox-ai-studio-story.webm';a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);
+  stream.getTracks().forEach(t=>t.stop());if(audioCtx)await audioCtx.close();$('export').disabled=false;
+  set('exportStatus',`WebM video downloaded (${(lastWebM.size/1024/1024).toFixed(1)} MB). ${voiceBuffers.length?'Generated voice audio included.':'No generated AI voice tracks were added; use browser speech preview or generate AI voices first.'}`);
+ };
+ rec.start(1000);
+ const duration=Number($('length').value)*1000,base=duration/scenes.length;
+ const audioDur=voiceBuffers.length?voiceBuffers.reduce((a,b)=>a+b.duration+.12,0):0;
+ const total=Math.max(duration,audioDur);
+ let cursor=0;
+ if(audioCtx){
+  await audioCtx.resume();let at=audioCtx.currentTime+.25;
+  voiceBuffers.forEach((b,i)=>{const src=audioCtx.createBufferSource();src.buffer=b;src.connect(audioDest);src.start(at);at+=b.duration+.12;});
+ }
+ const start=performance.now();
+ function drawFrame(){
+  const elapsed=performance.now()-start,idx=Math.min(scenes.length-1,Math.floor(elapsed/total*scenes.length));if(idx!==sceneIndex)setScene(idx);
+  ctx.fillStyle='#0b1020';ctx.fillRect(0,0,1280,720);ctx.drawImage(canvas,0,0,1280,720);
+  const s=scenes[idx];ctx.fillStyle='rgba(4,10,20,.76)';ctx.fillRect(50,600,1180,75);
+  ctx.textAlign='center';ctx.fillStyle='#fff';ctx.font='bold 32px Arial';ctx.fillText(String(s.caption||s.title||'').slice(0,70),640,647);
+  ctx.font='18px Arial';ctx.fillStyle='#dce8ff';ctx.fillText(`${idx+1} / ${scenes.length}  •  ${s.location||'Town'}`,640,678);
+  if(elapsed<total)requestAnimationFrame(drawFrame);else setTimeout(()=>{if(rec.state!=='inactive')rec.stop();},350);
+ }
+ setScene(0);requestAnimationFrame(drawFrame);
+}
+$('export').onclick=record;
+$('toMp4').onclick=async()=>{
+ if(!lastWebM)return set('exportStatus','Render a WebM video first.');
+ $('toMp4').disabled=true;set('exportStatus','Loading MP4 converter. This downloads a large browser module…');
+ try{
+  const {FFmpeg}=await import('https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/esm/index.js');
+  const {toBlobURL}=await import('https://cdn.jsdelivr.net/npm/@ffmpeg/util@0.12.1/dist/esm/index.js');
+  const ff=new FFmpeg();ff.on('log',({message})=>{if(message)set('exportStatus',message.slice(-140));});
+  const core='https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/umd';
+  await ff.load({coreURL:await toBlobURL(core+'/ffmpeg-core.js','text/javascript'),wasmURL:await toBlobURL(core+'/ffmpeg-core.wasm','application/wasm')});
+  await ff.writeFile('input.webm',new Uint8Array(await lastWebM.arrayBuffer()));
+  await ff.exec(['-i','input.webm','-c:v','libx264','-pix_fmt','yuv420p','-c:a','aac','-movflags','+faststart','output.mp4']);
+  const data=await ff.readFile('output.mp4');const blob=new Blob([data.buffer],{type:'video/mp4'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='roblox-ai-studio-story.mp4';a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);set('exportStatus',`MP4 downloaded (${(blob.size/1024/1024).toFixed(1)} MB).`);
+ }catch(e){set('exportStatus','MP4 conversion failed: '+e.message+'. Your WebM file is still available. Try a computer with more memory.');}
+ finally{$('toMp4').disabled=false;}
+};
+scenes=fallbackStory($('idea').value,$('length').value,$('style').value);renderScenes();setScene(0);
+</script></body></html>
